@@ -1,0 +1,149 @@
+<nav class="bg-gray-50   py-2">
+    <div class="max-w-screen-2xl flex  items-center justify-evenly gap-6  px-4 py-3  mb-1 w-[95%] mx-auto">
+     
+     <div>
+        <a  class="flex items-center  rtl:space-x-reverse ">
+          <i class="fa-solid fa-cart-shopping text-3xl me-0 text-green-600"></i>
+           <a class=" text-2xl font-semibold whitespace-nowrap dark:text-white ">{{'navbar.freshCart' | translate }}</a>
+
+      </a>
+      </div>
+    
+      <div class="hidden w-full mx-auto md:flex justify-evenly  flex-grow  md:w-auto gap-2" id="navbar-default">
+        <div>
+          @if(isLogin()){
+            <ul class=" capitalize  flex flex-col p-4 md:p-0 mt-4 md:mx-15 font-thin  md:flex-row md:space-x-6 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-gray-50 ">
+                <li>
+                    <a href="#" 
+                    routerLink="/home" 
+                    routerLinkActive="font-semibold"
+                   
+                    >
+                    {{"navbar.home" | translate}}
+                    </a>
+                </li>
+                <li>
+                  <a href="#" 
+                  routerLink="/wishList" 
+                  routerLinkActive="font-semibold"
+                 
+                  >
+        
+                  {{"navbar.WishList" | translate}}
+                  </a>
+              </li>
+                <li>
+                <a href="#" 
+                routerLink="/products" 
+                routerLinkActive="font-semibold"
+               
+                >
+                {{"navbar.products" | translate}}
+              </a>
+              </li>
+            
+              <li>
+                <a href="#" 
+                routerLink="/categories" 
+                routerLinkActive="font-semibold"
+                >
+                {{"navbar.Categories" | translate}}
+                </a>
+              </li>
+              <li>
+                <a href="#" 
+                routerLink="/brands" 
+                routerLinkActive="font-semibold"
+              
+                >
+                {{"navbar.brands" | translate}}
+                </a>
+              </li>
+            </ul>
+        }
+        </div>
+       
+      <div>
+        <ul class="ms-auto capitalize font-thin flex flex-col items-center p-4 md:p-0 mt-4   md:flex-row md:space-x-6 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-gray-50  md: dark:border-gray-700">
+            
+      
+          <li>
+        
+            <button id="dropdownNavbarLink" data-dropdown-toggle="dropdownNavbar" class="flex items-center justify-between w-full  px-3 text-gray-900 hover:bg-gray-100 md:hover:bg-transparent md:border-0  md:p-0 md:w-auto  md:hover:text-gray-700 ">
+              {{"navbar.lang" | translate}}
+              <svg class="w-2.5 h-2.5 ms-2.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6" #wishdata>
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"/>
+              </svg>
+            </button>
+          
+            
+            <div id="dropdownNavbar" class="z-10 hidden font-normal bg-green-800 divide-y divide-gray-100 rounded-lg shadow-sm w-44  dark:divide-gray-600">
+              <ul class=" text-sm text-gray-900" aria-labelledby="dropdownLargeButton">
+                <li>
+                  <a [class.hidden] ="currentLang('en')" (click)='changeLang("en")' role="button" href="#" class="block px-4   hover:bg-gray-600 ">EN</a>
+                </li>
+                <li>
+                  <a  [class.hidden] ="currentLang('ar')"  (click)='changeLang("ar")' role="button" href="#" class="block px-4  hover:bg-gray-600 ">AR</a>
+                </li>
+               
+              </ul>
+            </div>
+          </li>
+
+
+              
+
+
+
+
+
+          
+           @if(!isLogin()){
+            <li>
+                <a href="#" 
+                routerLink="/login" 
+                routerLinkActive="font-semibold"
+              
+                >
+                {{"navbar.LogIn" | translate}}
+               </a>
+              </li>
+              <li>
+                <a href="#" 
+                routerLink="/register" 
+                routerLinkActive="font-semibold"
+             
+                >
+                {{"navbar.register" | translate}}
+                </a>
+              </li>
+           }
+        @else {
+          <li>
+            <a href="#" 
+            routerLink="/cart" 
+            routerLinkActive="text-green-800  rounded-sm "
+           class="block  px-3 rounded-sm text-gray-700 text-2xl relative"
+            >
+            <i class="fas fa-cart-shopping "></i>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-500 text-green-100 absolute top-0 end-0  ">{{countNum()}}</span>
+            </a>
+          </li>
+            <li>
+                <a 
+                role="button"
+                class="block  px-3 rounded-sm text-gray-700 md:p-0"
+                (click)="logout()"
+                >
+                {{"navbar.LogOut" | translate}}
+               </a>
+              </li>
+        }
+         
+        </ul>
+      </div>
+       
+      </div>
+    </div>
+  </nav>
+  

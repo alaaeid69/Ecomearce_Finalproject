@@ -1,0 +1,107 @@
+<!-- <section class="bg-gray-50 w-[90%]  mx-auto">
+       
+    <h1 class="text-3xl px-4 font-semibold">    {{"wishlist.wishList" | translate}} </h1>
+   
+
+       @for (prod of Products; track prod.id) {
+    <div class=" w-[85%] mx-auto grid md:grid-cols-[10%_minmax(0,1fr)] my-5">
+        <div>
+         <img [src]="prod.imageCover" class="w-full rounded-sm mx-2" alt="">
+        </div>
+        <div class="flex justify-between items-center ">
+         <div class="mx-[30px]">
+        <h3>title  : {{prod.category.name}}</h3>
+        <h5>price : {{prod.price| currency :'GBP'}}</h5>
+        <button  class="text-green-600"  (click)="removeItem(prod.id)"> <i class="fas fa-trash-can text-green-600"></i> {{"wishlist.remove" | translate}} </button>
+         </div>
+         <div>
+            <button type="submit" class="btn-main " (click)="addToCart(prod._id)"> {{"wishlist.addToCart" | translate }} </button>
+        </div>
+    </div>
+    <div class="bg-gray-800 h-[1px] w-[70%] mx-auto"></div>
+
+    </div>
+}
+        
+</section> -->
+<section class="bg-gray-100 py-12 sm:py-16 font-sans">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between">
+      <h1 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+        {{ "wishlist.wishList" | translate }}
+      </h1>
+    </div>
+
+    <div class="mt-8">
+
+        @if (Products && Products.length > 0) {
+        <div class="mb-4 flex items-center justify-between rounded-lg bg-white p-4 shadow-sm">
+          <h2 class="text-lg font-medium text-gray-700">
+            {{ Products.length }} {{ "wishlist.wishListItem" | translate }}
+          </h2>
+          <button (click)="clearWishList()" class="text-sm font-semibold text-red-600 hover:text-red-800 transition-colors duration-200">
+            <i class="fas fa-times mr-1"></i> {{ "wishlist.clearAll" | translate }}
+          </button>
+        </div>
+
+        <ul role="list" class="divide-y divide-gray-200" >
+          @for (prod of Products; track prod.id) {
+            <li class="flex flex-col sm:flex-row py-6" >
+              
+              <div class="flex-shrink-0">
+                <img [src]="prod.imageCover" [alt]="prod.title" class="h-32 w-32 rounded-lg object-cover object-center sm:h-48 sm:w-48 mx-auto sm:mx-0">
+              </div>
+
+              <div class="ml-0 sm:ml-6 mt-4 sm:mt-0 flex flex-1 flex-col justify-between">
+                <div class="relative flex-1 pr-9 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:pr-0">
+                  
+                  <div>
+                 
+                    <h3 class="text-xl font-semibold text-gray-800">
+                      <a [routerLink]="['/product-details', prod.id]" class="hover:text-green-600 transition-colors">
+                        {{ prod.title }}
+                      </a>
+                    </h3>
+                    <p class="mt-1 text-sm text-gray-500">{{ prod.category.name }}</p>
+                    <p class="mt-4 text-2xl font-bold text-gray-900">{{ prod.price | currency:'GBP' }}</p>
+                  </div>
+
+                  <div class="mt-4 sm:mt-0 sm:pr-9 sm:self-start">
+                    <button (click)="addToCart(prod._id)" type="button"
+                    
+                      class="flex w-full items-center justify-center rounded-md border border-transparent bg-green-600 px-4 py-2.5 text-base font-medium text-white shadow-sm hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed">
+                      <span>{{ "wishlist.addToCart" | translate }}</span>
+                      <i class="fas fa-shopping-cart ml-2"></i>
+                    </button>
+                  </div>
+                  
+                  <div class="absolute right-0 top-0   rtl:left-0">
+                    <button (click)="removeItem(prod._id)" type="button" class="-m-2 inline-flex p-2 text-gray-400 hover:text-red-500 transition-colors duration-200">
+                      <span class="sr-only">Remove</span>
+                      <i class="fas fa-trash-can h-5 w-5" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </li>
+          }
+        </ul>
+        } @else {
+          <div class="text-center bg-white/60 backdrop-blur-sm p-12 rounded-lg shadow-lg border border-gray-200">
+              <svg class="mx-auto h-12 w-12 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+              <h3 class="mt-2 text-2xl font-semibold text-gray-900">{{ "wishlist.emptyTitle" | translate }}</h3>
+              <p class="mt-1 text-md text-gray-600">{{ "wishlist.emptyMessage" | translate }}</p>
+              <div class="mt-6">
+                  <a routerLink="/" class="flex-row items-center rounded-md bg-green-500 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-green-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                      <i  class="fas fa-arrow-left -ml-0.5 mr-1.5 h-5 w-5"></i>
+                      {{ "wishlist.continueShopping" | translate }}
+                  </a>
+              </div>
+          </div>
+        }
+      
+    </div>
+  </div>
+</section>

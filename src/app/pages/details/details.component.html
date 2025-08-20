@@ -1,0 +1,31 @@
+<section>
+    <div class="container w-[80%] mx-auto  md:grid  grid-cols-[30%_minmax(0,1fr)]  gap-9  flex items-center">
+         <div class=" bg-gray-500">
+
+        
+             <owl-carousel-o [options]="customOptions" >
+                @for (imgs of productDetail.images; track productDetail.id){
+              <ng-template carouselSlide >
+
+                <img [src]="imgs" [alt]="productDetail.description" class="w-full h-[600px] object-cover">
+              </ng-template>
+            } 
+          </owl-carousel-o>
+      
+        </div> 
+       
+        <div >
+            <h2 class="text-lg my-2">{{productDetail.title}}</h2>
+            <p class="text-sm my-2">{{productDetail.description}}</p>
+            <span class="text-green-600 text-sm my-2">{{productDetail.category.name}}</span>
+            <div class="flex justify-between my-2">
+                <span>{{productDetail.price}} EGP</span>
+                <p>
+                    <i class="fas  fa-star text-yellow-500"></i>
+                    {{productDetail.ratingsAverage}}
+                </p>
+            </div>
+            <button class=" bg-green-600 text-white my-6 px-[15px] py-2 w-full rounded mx-auto  hover:bg-green-800 transition-colors duration-500">Add to cart</button>
+        </div>
+    </div>
+</section>
